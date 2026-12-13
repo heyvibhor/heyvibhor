@@ -4,26 +4,17 @@
 
 ## Hi, I’m Vibhor 👋
 
-I’ve spent 8+ years building web applications, leading frontend teams and making React and Next.js apps faster. At Trademo, I led a team of eight working on micro-frontends. At Info Edge, I built Techminis, a mobile-first news product.
+I’m a senior software engineer with 8+ years of experience building web products, leading engineering teams and shaping frontend architecture. My work spans performance engineering, platform design and AI integration.
 
-I’m now exploring applied AI through a question I keep coming back to as a frontend engineer. **When we make an image smaller and faster to load, what does a model stop seeing?**
+I’m most interested in the gap between what a model can do in a demo and what people can depend on in their day-to-day work.
 
-## On my workbench
+## Engineering focus
 
-These experiments run locally. I’m working toward publishing each one with its code, tests and a short write-up.
+- **Applied AI** — I focus on how models fit into software systems, how to evaluate their outputs and when to put a person in the loop.
+- **Forward-deployed engineering** — I like working directly with users to understand where a workflow breaks down, prototype a solution and measure whether it improves the way they work.
+- **Systems architecture** — I design around clear boundaries between components, services and data. I weigh performance, reliability and cost against what the team can maintain.
+- **Technical leadership** — I stay close to the code, make design decisions explicit and help engineers take ownership of the systems they build.
 
-| Experiment | What I’m testing |
-| --- | --- |
-| **Menu text recognition** | Can an OCR model still match dishes to prices as the image shrinks? On one synthetic menu, it matched 8 of 8 pairs at 300 pixels wide and 0 of 8 at 150. |
-| **Browser image compressor** | How do quality, dimensions and format affect file size? A split preview lets me compare fine details before downloading the result. |
+## What I write about
 
-Next, I want to compare what people can still read with what the model gets right, using the same images.
-
-<details>
-<summary>Tools I work with</summary>
-
-- **Frontend** · TypeScript, React, Next.js
-- **Browser performance** · Canvas, Web Workers, WebAssembly
-- **Current experiments** · Tesseract.js, image preprocessing, OCR evaluation
-
-</details>
+I use this space to share engineering decisions, the trade-offs behind them and what changes when an idea meets real users.
