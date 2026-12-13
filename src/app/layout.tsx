@@ -40,7 +40,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <header>
-          <Link href="/" className="brand">
+          <Link href="/" className="brand" aria-label="heyvibhor home">
             <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -64,7 +64,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
           </div>
         </header>
-        <main className="grow" id="main">
+        <main className="grow" id="main" tabIndex={-1}>
           {children}
         </main>
         <footer>
@@ -74,9 +74,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 Let’s talk<span>.</span>
               </h2>
               <p className="muted mt-3 max-w-md">
-                Hiring for a senior engineering role in applied AI, frontend
-                architecture or product engineering? I’d love to hear about the
-                team.
+                I’m open to senior engineering roles in applied AI, product
+                engineering and frontend architecture. Tell me about your team
+                and what you’re building.
               </p>
             </div>
             <a className="action" href={"mailto:" + profile.email}>

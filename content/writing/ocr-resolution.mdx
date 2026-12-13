@@ -1,0 +1,34 @@
+---
+title: How image resolution affects OCR accuracy
+description: At 300 pixels wide, an OCR pipeline matched all eight dishes to their prices. At 150, it matched none.
+---
+
+For a menu scanner, reading a dish name correctly is only half the task. If the price belongs to the next row, the result is wrong.
+
+## What counted as a match
+
+I used a synthetic menu with eight dishes and known prices. I resized the same image to four widths and ran the English text recognition model in Tesseract.js. A parser paired each dish with the price at the end of its line.
+
+I ignored case in the name and required an exact price. Each reference row could count only once.
+
+## Results
+
+The local Node.js benchmark produced these results. The last column is the OCR engine’s page confidence score.
+
+<table>
+  <thead><tr><th>Width</th><th>Correct pairs</th><th>Confidence</th></tr></thead>
+  <tbody>
+    <tr><td>1,200 px</td><td>8 of 8</td><td>95</td></tr>
+    <tr><td>600 px</td><td>8 of 8</td><td>94</td></tr>
+    <tr><td>300 px</td><td>8 of 8</td><td>92</td></tr>
+    <tr><td>150 px</td><td>0 of 8</td><td>38</td></tr>
+  </tbody>
+</table>
+
+## What the numbers tell me
+
+At 150 pixels, the browser run also returned zero correct pairs, but its confidence score was 48. The two runs agreed on the result that mattered to the reader even though their scores differed.
+
+I’d keep the raw text alongside the parsed output. That makes it possible to separate a misread digit from a parsing error. A page score alone can’t tell me which one happened.
+
+This was one clean, single-column image. The results don’t establish a safe minimum width for real photos. To choose a resize policy, I’d repeat the test across different layouts, lighting conditions and font sizes.

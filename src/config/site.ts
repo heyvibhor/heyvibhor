@@ -1,9 +1,9 @@
 export const site = {
   name: "Vibhor Grover",
-  url: "https://heyvibhor.com",
+  url: "https://www.heyvibhor.com",
   role: "Senior Software Engineer",
   description:
-    "Vibhor Grover is a senior software engineer working on frontend architecture, performance and applied AI. Explore his projects and engineering notes.",
+    "Vibhor Grover is a senior software engineer with 8+ years of experience. His work spans applied AI, agent workflows, software architecture and performance.",
 };
 export const sections = {
   projects: [
@@ -21,7 +21,7 @@ export const keys = Object.keys(sections) as Section[];
 
 export const profile = {
   introduction:
-    "I’ve spent 8+ years designing web platforms, leading engineering teams and making applications faster. My focus now is building AI features people can rely on in their daily work.",
+    "I build AI-powered products and scalable software systems. With 8+ years of engineering experience, my work spans applied AI, agent workflows, software architecture and performance engineering. I’ve led engineering teams and taken products from concept to delivery.",
   github: "https://github.com/heyvibhor",
   email: "vibhor.developer@gmail.com",
   linkedin: "https://linkedin.com/in/vibhor-grover",

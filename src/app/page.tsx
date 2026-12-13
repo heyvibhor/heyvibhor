@@ -1,3 +1,4 @@
+import { pageMetadata, Schema } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -5,6 +6,11 @@ import { profile, site, sections } from "@/config/site";
 import { entries } from "@/lib/content";
 import { ProjectCover } from "@/components/project-cover";
 
+export const metadata = pageMetadata(
+  "/",
+  site.name + ", " + site.role,
+  site.description,
+);
 function Heading({
   title,
   href,
@@ -34,11 +40,12 @@ export default function Home() {
     {
       item: entries("lab").find((p) => p.slug === "temperature"),
       href: "/lab/temperature",
-      label: "Lab experiment",
+      label: "Token probabilities",
     },
   ];
   return (
     <>
+      <Schema />
       <section className="hero">
         <div className="copy">
           <p className="eyebrow">{site.role}</p>

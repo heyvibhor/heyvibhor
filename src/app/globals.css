@@ -350,10 +350,16 @@ footer h2 {
     row-gap: 18px;
   }
   nav {
+    flex-wrap: wrap;
     order: 3;
     width: 100%;
     justify-content: space-between;
     gap: 4px;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
   }
   .brand {
     font-size: 20px;
@@ -513,4 +519,17 @@ article h1 {
   .actions .button {
     padding-inline: 12px;
   }
+}
+.prose table {
+  width: 100%;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose :is(td, th) {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.prose :is(td, th):first-child {
+  text-align: left;
 }

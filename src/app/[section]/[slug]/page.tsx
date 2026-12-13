@@ -1,3 +1,4 @@
+import { pageMetadata, Schema } from "@/lib/seo";
 import { Temperature } from "@/components/temperature";
 import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
@@ -18,12 +19,13 @@ function find({ section, slug }: Params) {
 }
 export async function generateMetadata({ params }: Props) {
   const path = await params;
-  const { title, description } = find(path);
-  return {
-    title,
-    description,
-    alternates: { canonical: `/${path.section}/${path.slug}` },
-  };
+  const item = find(path);
+  return pageMetadata(
+    "/" + path.section + "/" + path.slug,
+    item.title,
+    item.description,
+    item.publishedAt,
+  );
 }
 export default async function Page({ params }: Props) {
   const path = await params;
@@ -31,6 +33,12 @@ export default async function Page({ params }: Props) {
   const { default: Content } = await evaluate(item.body, runtime);
   return (
     <article className="py-16 mx-auto max-w-3xl">
+      <Schema
+        path={"/" + path.section + "/" + path.slug}
+        title={item.title}
+        description={item.description}
+        publishedAt={item.publishedAt}
+      />
       <Link href={"/" + path.section} className="label">
         ← {sections[path.section][0]}
       </Link>

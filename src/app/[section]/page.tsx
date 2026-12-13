@@ -1,3 +1,4 @@
+import { pageMetadata, Schema } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { keys, sections, type Section } from "@/config/site";
@@ -11,13 +12,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { section } = await params;
   const [title, description] = sections[section];
-  return { title, description, alternates: { canonical: "/" + section } };
+  return pageMetadata("/" + section, title, description);
 }
 export default async function Collection({ params }: Props) {
   const { section } = await params;
   const items = entries(section);
   return (
     <section className="py-16">
+      <Schema path={"/" + section} />
       <h1>{sections[section][0]}</h1>
       <p className="intro mt-5 mb-12">{sections[section][1]}</p>
       {items.length === 0 ? (

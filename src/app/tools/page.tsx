@@ -1,14 +1,16 @@
+import { pageMetadata, Schema } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { tools } from "@/config/tools";
-export const metadata = {
-  title: "Tools",
-  description: "Browser tools that process your files locally.",
-  alternates: { canonical: "/tools" },
-};
+export const metadata = pageMetadata(
+  "/tools",
+  "Tools",
+  "Browser tools that process your files locally.",
+);
 export default function Tools() {
   return (
     <section className="py-16">
+      <Schema path="/tools" />
       <h1>
         Tools<span>.</span>
       </h1>

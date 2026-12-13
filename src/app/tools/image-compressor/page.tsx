@@ -1,16 +1,18 @@
+import { pageMetadata, Schema } from "@/lib/seo";
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
 import { tools } from "@/config/tools";
 import { Compressor } from "./compressor";
 const tool = tools.find((item) => item.slug === "image-compressor")!;
-export const metadata = {
-  title: tool.title,
-  description: tool.description,
-  alternates: { canonical: "/tools/" + tool.slug },
-};
+export const metadata = pageMetadata(
+  "/tools/" + tool.slug,
+  tool.title,
+  tool.description,
+);
 export default function Page() {
   return (
     <section className="mx-auto py-12 max-w-5xl">
+      <Schema path={"/tools/" + tool.slug} title={tool.title} />
       <Link className="label" href="/tools">
         ← Tools
       </Link>
