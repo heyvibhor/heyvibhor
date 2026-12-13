@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { profile, site } from "@/config/site";
 import { Theme } from "@/components/theme";
+import { Analytics } from "@/components/analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,6 +17,10 @@ export const metadata: Metadata = {
   description: site.description,
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const gaId = process.env.GA_MEASUREMENT_ID;
+  const production =
+    process.env.NODE_ENV === "production" &&
+    (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
   return (
     <html
       lang="en"
@@ -64,9 +69,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </main>
         <footer>
           <div className="flex flex-wrap items-center gap-6 justify-between mb-14">
-            <h2>
-              Let’s talk<span>.</span>
-            </h2>
+            <div>
+              <h2>
+                Let’s talk<span>.</span>
+              </h2>
+              <p className="muted mt-3 max-w-md">
+                Hiring for a senior engineering role in applied AI, frontend
+                architecture or product engineering? I’d love to hear about the
+                team.
+              </p>
+            </div>
             <a className="action" href={"mailto:" + profile.email}>
               {profile.email} <ArrowUpRight size={18} />
             </a>
@@ -75,6 +87,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <span className="mr-auto">
               © {new Date().getFullYear()} {site.name}
             </span>
+            {production && gaId && /^G-[A-Z0-9]+$/.test(gaId) && (
+              <Analytics id={gaId} />
+            )}
             <a href={profile.github} rel="me">
               GitHub
             </a>
