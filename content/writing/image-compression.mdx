@@ -1,0 +1,39 @@
+---
+title: Why an image compressor can make a file bigger
+description: What the quality slider controls and how to test the trade-off on a real image.
+publishedAt: "2026-12-13"
+---
+
+A quality setting of 75 doesn't mean the result will take up 75% of the original file. That distinction shaped how I designed the [image compressor](/tools/image-compressor).
+
+## What the browser sees
+
+When you open a JPEG, the browser decodes it into pixels. The canvas encoder then builds a new file from those pixels. It doesn’t know how many bytes the original encoder used, or which details it already discarded.
+
+Try a small JPEG at a high output quality. The new encoder can spend extra bytes preserving artifacts from the first pass. The result can be bigger without restoring any lost detail.
+
+## Measure the bytes
+
+The tool compares the size of the output blob with the input file. A negative percentage means the output grew.
+
+```ts
+const reduction = 100 * (1 - output.size / input.size)
+```
+
+I also check the returned file type. If the browser falls back to PNG when asked for WebP, the tool prompts you to pick another format. A file with a misleading extension is a frustrating discovery after a download.
+
+## One image, three outcomes
+
+The sample mountain illustration starts at 461.6 KB as a 1536 × 1024 WebP. In one browser test, keeping those dimensions produced three very different files.
+
+- WebP at 75% quality came to 264.1 KB, down 42.8%.
+- JPEG at 75% came to 321.7 KB, down 30.3%.
+- PNG came to 2.42 MB, up 423.5%.
+
+PNG preserves the decoded pixels, including the fine texture of the mountain. It can't recover any detail lost before the original WebP reached the browser. The two 75% settings also don't guarantee equal visual quality across codecs. These numbers describe one image and browser, so try the comparison with your own files.
+
+## A test you can repeat
+
+Open the sample illustration and look at the pine needles. Hold the dimensions constant, then compare WebP at 90 and 40. Move the divider across the trees. Now keep quality fixed and shrink the longest edge to 800 pixels. Which change saves more bytes? Which loses more detail?
+
+For a menu photo, I’d run the same comparison on the smallest prices. The useful metric there is how many digits remain readable.

@@ -1,0 +1,16 @@
+---
+title: Image compressor
+description: Resize and compress photos in your browser, with a live comparison and no uploads.
+---
+
+[Try the image compressor](/tools/image-compressor)
+
+## Why build it?
+
+When I need a smaller image for a website, I want to see what happens to fine lines and small text before I save it. For example, a screenshot of a chart can look fine at first glance while the tiny axis labels become unreadable.
+
+## How it works
+
+The browser decodes a photo, scales it to fit a maximum edge length and encodes it as WebP, JPEG or PNG. A split preview lets you check the difference against the original. The tool compares the actual file sizes, so you can see when changing formats makes a file larger.
+
+[Read the engineering note](/writing/image-compression)

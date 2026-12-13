@@ -1,0 +1,24 @@
+---
+title: Where should React state live?
+description: A small example using the wave on this site.
+---
+
+Try moving the slider in the [wave experiment](/lab/wave-field). Which part of the page needs to know the slider’s value?
+
+## Start with the interaction
+
+Moving the slider changes two things, the numeric readout and the height of the wave. The smallest component that contains both is the control panel. That's where the state belongs.
+
+```tsx
+const [height, setHeight] = useState(78)
+
+<Mesh height={height} />
+```
+
+The mesh has a simpler job. Given a height, it calculates the coordinates and renders an SVG. It doesn't need to know where the number came from.
+
+## Keep the article static
+
+The surrounding article never reads the slider value. It can stay in a Server Component while the control panel handles the interaction in the browser.
+
+If the next requirement is a shareable wave, the URL becomes a useful place to store the selected height. Until then, local state does the job.

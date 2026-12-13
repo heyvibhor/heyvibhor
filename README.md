@@ -1,6 +1,6 @@
 ![Vibhor Grover — Senior Software Engineer. Frontend systems, performance and applied AI.](./banner.png)
 
-[LinkedIn](https://www.linkedin.com/in/vibhor-grover/) · [Email](mailto:vibhorgrover7@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/vibhor-grover/) · [Email](mailto:vibhor.developer@gmail.com)
 
 ## Hi, I’m Vibhor 👋
 

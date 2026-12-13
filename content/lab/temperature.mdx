@@ -1,0 +1,14 @@
+---
+title: How temperature changes the next token
+description: Adjust the temperature and watch a language model’s choices shift.
+---
+
+A language model assigns a score to each possible next token. This demo uses four illustrative scores and treats each word as one token. It runs locally without calling a model.
+
+<Temperature />
+
+## What changes?
+
+At a low temperature, the leading word gets nearly all the probability. Raise the temperature and the other words become more likely, though the order stays the same.
+
+The calculation divides each score by the temperature and applies softmax. At a temperature of 1, the scores pass into softmax unchanged.
